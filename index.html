@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Origami Simulator — crease pattern &amp; fold-step viewer</title>
+    <link rel="stylesheet" href="/src/viewer/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <h1>Origami Simulator</h1>
+        <div class="mode-toggle" role="tablist">
+          <button id="mode-rigid" class="mode-btn active" role="tab">Crease Pattern (rigid fold)</button>
+          <button id="mode-steps" class="mode-btn" role="tab">Fold Steps (sequential)</button>
+        </div>
+      </header>
+
+      <div id="layout">
+        <aside id="left-panel">
+          <section>
+            <label for="example-select">Example</label>
+            <select id="example-select"></select>
+          </section>
+          <section>
+            <label for="file-input">Load your own file (.fold or step-sequence .json)</label>
+            <input id="file-input" type="file" accept=".fold,.json" />
+          </section>
+
+          <section id="rigid-controls">
+            <label for="percent-slider">Fold percent: <span id="percent-value">0</span>%</label>
+            <input id="percent-slider" type="range" min="0" max="100" value="0" step="1" />
+            <button id="play-btn">▶ Animate fold</button>
+          </section>
+
+          <section id="step-controls" class="hidden">
+            <label>Step <span id="step-value">0</span> / <span id="step-max">0</span></label>
+            <div class="row">
+              <button id="step-prev">◀ Prev</button>
+              <button id="step-next">Next ▶</button>
+            </div>
+            <p id="step-label" class="hint"></p>
+          </section>
+
+          <section>
+            <label>Display</label>
+            <div class="row">
+              <label class="checkbox"><input type="checkbox" id="toggle-wireframe" /> Wireframe</label>
+              <label class="checkbox"><input type="checkbox" id="toggle-creases" checked /> Crease lines</label>
+            </div>
+          </section>
+
+          <section>
+            <button id="export-fold">Export FOLD (.json)</button>
+            <button id="export-obj">Export mesh (.obj)</button>
+          </section>
+        </aside>
+
+        <main id="viewport"></main>
+
+        <aside id="right-panel">
+          <h2>Inspector</h2>
+          <div id="inspector-summary"></div>
+          <h3>Vertices</h3>
+          <div id="inspector-vertices" class="scroll-table"></div>
+          <h3>Creases</h3>
+          <div id="inspector-edges" class="scroll-table"></div>
+        </aside>
+      </div>
+    </div>
+    <script type="module" src="/src/viewer/main.ts"></script>
+  </body>
+</html>
